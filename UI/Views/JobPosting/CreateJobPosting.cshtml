@@ -1,0 +1,89 @@
+﻿@model Dto.JobPostingDto.CreateJobPostingDto
+
+<div class="row justify-content-center animate__animated animate__fadeIn">
+    <div class="col-md-10">
+        <div class="card border-0 shadow-lg" style="border-radius: 20px;">
+            <div class="card-body p-5">
+                <h4 class="fw-bold mb-2 text-center text-primary">Hızlı İlan Oluştur</h4>
+                <p class="text-center text-muted small mb-4">Aşağıdaki hazır pozisyonlardan birini seçerek formu anında doldurabilirsiniz.</p>
+
+                <div class="d-flex flex-wrap justify-content-center gap-2 mb-5">
+                    <button type="button" class="btn btn-outline-primary rounded-pill px-4 py-2" onclick="quickFill('.NET Developer', 'Şirketimiz bünyesinde ASP.NET Core, Entity Framework ve SQL Server konularına hakim, dinamik çalışma arkadaşları aranıyor.', 75000)">
+                        <i class="fas fa-code me-2"></i>.NET Developer
+                    </button>
+                    <button type="button" class="btn btn-outline-success rounded-pill px-4 py-2" onclick="quickFill('Frontend Developer', 'Modern arayüz tasarımlarını React veya Angular kullanarak hayata geçirebilecek yetenekli geliştiriciler aranıyor.', 65000)">
+                        <i class="fas fa-laptop-code me-2"></i>Frontend Dev.
+                    </button>
+                    <button type="button" class="btn btn-outline-warning rounded-pill px-4 py-2" onclick="quickFill('İK Uzmanı', 'İşe alım süreçlerini yönetecek, personel özlük işlerine hakim ve mülakat tekniklerini bilen uzman adaylar.', 45000)">
+                        <i class="fas fa-users-cog me-2"></i>İK Uzmanı
+                    </button>
+                    <button type="button" class="btn btn-outline-danger rounded-pill px-4 py-2" onclick="quickFill('Proje Yöneticisi', 'Agile ve Scrum metodolojileri ile ekipleri yönlendirebilecek, teslimat süreçlerini optimize edecek yöneticiler.', 90000)">
+                        <i class="fas fa-project-diagram me-2"></i>Proje Yöneticisi
+                    </button>
+                    <button type="button" class="btn btn-outline-info rounded-pill px-4 py-2" onclick="quickFill('Stajyer', 'Gelişime açık, öğrenmeye hevesli ve teknoloji dünyasına adım atmak isteyen üniversite öğrencileri.', 17002)">
+                        <i class="fas fa-user-graduate me-2"></i>Stajyer
+                    </button>
+                </div>
+
+                <hr class="mb-5 opacity-25">
+
+                <form method="post">
+                    <div class="row">
+                        <div class="col-md-12 mb-4">
+                            <label class="form-label fw-bold text-dark">İlan Başlığı</label>
+                            <input type="text" id="TitleField" asp-for="Title" class="form-control border-0 bg-light p-3" style="border-radius: 12px; transition: all 0.3s;" placeholder="Seçim yapın veya yazın..." required>
+                        </div>
+
+                        <div class="col-md-12 mb-4">
+                            <label class="form-label fw-bold text-dark">Açıklama</label>
+                            <textarea id="DescField" asp-for="Description" class="form-control border-0 bg-light p-3" rows="4" style="border-radius: 12px; transition: all 0.3s;" placeholder="İş tanımı otomatik dolacaktır..." required></textarea>
+                        </div>
+
+                        <div class="col-md-12 mb-5">
+                            <label class="form-label fw-bold text-dark">Maaş / Bütçe</label>
+                            <div class="input-group">
+                                <span class="input-group-text border-0 bg-light" style="border-radius: 12px 0 0 12px;"><i class="fas fa-money-bill-wave text-success"></i></span>
+                                <input type="number" id="SalaryField" asp-for="Salary" class="form-control border-0 bg-light p-3" style="border-radius: 0 12px 12px 0;" placeholder="0.00" required>
+                            </div>
+                        </div>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary w-100 py-3 rounded-pill fw-bold shadow-lg transition-all" style="font-size: 1.1rem;">
+                        <i class="fas fa-paper-plane me-2"></i>Hemen Yayınla
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    function quickFill(title, desc, salary) {
+        // Form alanlarını doldur
+        const titleField = document.getElementById('TitleField');
+        const descField = document.getElementById('DescField');
+        const salaryField = document.getElementById('SalaryField');
+
+        titleField.value = title;
+        descField.value = desc;
+        salaryField.value = salary;
+
+        // Görsel geri bildirim (Hafif bir vurgu efekti)
+        [titleField, descField, salaryField].forEach(el => {
+            el.style.backgroundColor = "#e0f2fe"; // Hafif mavi parlaması
+            setTimeout(() => {
+                el.style.backgroundColor = "#f8f9fa"; // Eski haline dön
+            }, 600);
+        });
+    }
+</script>
+
+<style>
+    .transition-all {
+        transition: all 0.3s ease;
+    }
+
+    .btn-outline-primary:hover, .btn-outline-success:hover, .btn-outline-warning:hover, .btn-outline-danger:hover, .btn-outline-info:hover {
+        transform: scale(1.05);
+    }
+</style>

@@ -1,0 +1,156 @@
+﻿@model Dto.ApplicantDto.UpdateApplicantDto
+
+@{
+    ViewData["Title"] = "Aday Bilgilerini Güncelle | TalentFlow";
+}
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+    body {
+        font-family: 'Inter', sans-serif;
+        background-color: #f2f2f7;
+    }
+
+    .apple-card {
+        border-radius: 28px;
+        background: #ffffff;
+        border: none;
+        transition: transform 0.3s ease;
+    }
+
+    .apple-input {
+        border-radius: 14px;
+        border: 2px solid #f2f2f7;
+        background: #f5f5f7;
+        padding: 14px;
+        font-weight: 500;
+        transition: all 0.2s;
+    }
+
+        .apple-input:focus {
+            background: #ffffff;
+            border-color: #0071e3;
+            box-shadow: 0 0 0 4px rgba(0, 113, 227, 0.15);
+            outline: none;
+            transform: translateY(-2px);
+        }
+
+    .apple-label {
+        font-size: 13px;
+        font-weight: 700;
+        color: #86868b;
+        text-transform: uppercase;
+        margin-bottom: 8px;
+        display: block;
+    }
+
+    .btn-apple-update {
+        background: linear-gradient(135deg, #0071e3 0%, #0056b3 100%);
+        color: white;
+        border-radius: 16px;
+        padding: 16px;
+        font-weight: 700;
+        border: none;
+        transition: all 0.3s;
+    }
+
+        .btn-apple-update:hover {
+            transform: translateY(-2px) scale(1.01);
+            box-shadow: 0 8px 20px rgba(0, 113, 227, 0.3);
+        }
+
+        .btn-apple-update:active {
+            transform: scale(0.97);
+        }
+</style>
+
+<div class="container mt-5">
+    <div class="row justify-content-center">
+        <div class="col-lg-9 col-xl-8">
+            <div class="card apple-card shadow-lg overflow-hidden">
+                <div class="bg-primary p-4 text-center">
+                    <h4 class="fw-800 text-white mb-0">
+                        <i class="fas fa-user-edit me-2"></i>Aday Profilini Güncelle
+                    </h4>
+                </div>
+
+                <div class="card-body p-5">
+                    <div class="text-center mb-4">
+                        <p class="text-muted small fw-bold">ID: #@Model.ApplicantId | Yazel Akaslan Yönetim Paneli</p>
+                        <hr class="opacity-25">
+                    </div>
+
+                    <form asp-action="UpdateApplicant" asp-controller="Applicant" method="post">
+                        <input type="hidden" asp-for="ApplicantId" />
+
+                        <div class="row g-4">
+                            @* --- İSİM VE SOYİSİM --- *@
+                            <div class="col-md-6">
+                                <label class="apple-label">Adı</label>
+                                <input type="text" asp-for="FirstName" class="apple-input form-control" required>
+                            </div>
+                            <div class="col-md-6">
+                                <label class="apple-label">Soyadı</label>
+                                <input type="text" asp-for="LastName" class="apple-input form-control" required>
+                            </div>
+
+                            @* --- İLETİŞİM --- *@
+                            <div class="col-md-6">
+                                <label class="apple-label">E-Posta</label>
+                                <input type="email" asp-for="Email" class="apple-input form-control" required>
+                            </div>
+                            <div class="col-md-6">
+                                <label class="apple-label">Telefon</label>
+                                <input type="tel" asp-for="PhoneNumber" class="apple-input form-control">
+                            </div>
+
+                            @* --- KARİYER --- *@
+                            <div class="col-md-4">
+                                <label class="apple-label">Pozisyon</label>
+                                <select asp-for="Position" class="apple-input form-select">
+                                    <option value="Full Stack Developer">Full Stack Developer</option>
+                                    <option value="HR Specialist">İK Uzmanı</option>
+                                    <option value="Project Manager">Proje Yöneticisi</option>
+                                </select>
+                            </div>
+                            <div class="col-md-4">
+                                <label class="apple-label">Tecrübe (Yıl)</label>
+                                <input type="number" asp-for="ExperienceYear" class="apple-input form-control">
+                            </div>
+                            <div class="col-md-4">
+                                <label class="apple-label">Eğitim</label>
+                                <select asp-for="EducationLevel" class="apple-input form-select">
+                                    <option value="Lisans">Lisans</option>
+                                    <option value="Yüksek Lisans">Yüksek Lisans</option>
+                                    <option value="Doktora">Doktora</option>
+                                </select>
+                            </div>
+
+                            @* --- NOTLAR --- *@
+                            <div class="col-12">
+                                <label class="apple-label">Aday Hakkında Notlar</label>
+                                <textarea asp-for="Notes" class="apple-input form-control" rows="4"></textarea>
+                            </div>
+
+                            <div class="col-12 mt-5">
+                                <div class="row g-3">
+                                    <div class="col-md-8">
+                                        <button type="submit" class="btn-apple-update w-100 shadow">
+                                            <i class="fas fa-save me-2"></i>Değişiklikleri Kaydet
+                                        </button>
+                                    </div>
+                                    <div class="col-md-4">
+                                        <a href="/Applicant/Index" class="btn btn-light w-100 py-3 rounded-pill fw-bold text-muted border" style="height: 100%; display: flex; align-items: center; justify-content: center;">
+                                            İptal
+                                        </a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

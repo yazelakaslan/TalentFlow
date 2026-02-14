@@ -1,0 +1,15 @@
+﻿namespace Dto.ApplicantDto
+{
+    public class CreateApplicantDto
+    {
+        public string? FirstName { get; set; }
+        public string? LastName { get; set; } 
+        public string? Email { get; set; }
+        public string? PhoneNumber { get; set; } 
+        public string? Position { get; set; }
+        public int? ExperienceYear { get; set; }
+        public string? EducationLevel { get; set; }
+        public string? PortfolioUrl { get; set; }
+        public string? Notes { get; set; }
+    }
+}

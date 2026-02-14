@@ -1,0 +1,181 @@
+﻿@model Dto.ApplicantDto.CreateApplicantDto
+
+@{
+    ViewData["Title"] = "Yeni Aday Kaydı | TalentFlow";
+}
+
+@* Google Fonts - Inter: Modern ve Okunaklı *@
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+    body {
+        font-family: 'Inter', sans-serif;
+        background-color: #f2f2f7;
+        color: #1d1d1f;
+    }
+
+    /* Kart Efektleri */
+    .apple-card {
+        border-radius: 30px;
+        background: #ffffff;
+        border: none;
+        transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    }
+
+    /* Tipografi Hiyerarşisi */
+    .section-title {
+        font-size: 28px;
+        font-weight: 800;
+        letter-spacing: -0.03em;
+        color: #000;
+    }
+
+    .apple-label {
+        font-size: 13px;
+        font-weight: 700;
+        color: #86868b;
+        text-transform: uppercase;
+        margin-bottom: 6px;
+        display: block;
+    }
+
+    /* Mikro Etkileşimli Inputlar */
+    .apple-input {
+        border-radius: 15px;
+        border: 2px solid #f2f2f7;
+        background: #f5f5f7;
+        padding: 14px 18px;
+        font-weight: 500;
+        transition: all 0.2s ease-in-out;
+    }
+
+        .apple-input:focus {
+            background: #ffffff;
+            border-color: #0071e3;
+            box-shadow: 0 0 0 4px rgba(0, 113, 227, 0.15);
+            outline: none;
+            transform: translateY(-2px);
+        }
+
+    /* Dinamik Buton Etkileşimi */
+    .apple-btn-primary {
+        background: linear-gradient(135deg, #0071e3 0%, #0056b3 100%);
+        color: white;
+        border-radius: 16px;
+        padding: 18px;
+        font-weight: 700;
+        border: none;
+        transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 10px;
+    }
+
+        .apple-btn-primary:hover {
+            transform: translateY(-3px) scale(1.02);
+            box-shadow: 0 10px 25px rgba(0, 113, 227, 0.35);
+        }
+
+        .apple-btn-primary:active {
+            transform: scale(0.96);
+        }
+
+    /* İkon Geçişleri */
+    .input-group-icon {
+        color: #86868b;
+        transition: color 0.3s;
+    }
+
+    .apple-input:focus + .input-group-icon {
+        color: #0071e3;
+    }
+</style>
+
+<div class="container py-5">
+    <div class="row justify-content-center">
+        <div class="col-lg-9">
+            <div class="card apple-card shadow-lg p-4 p-md-5">
+
+                <div class="text-center mb-5">
+                    <span class="badge bg-primary bg-opacity-10 text-primary mb-3 px-3 py-2 fw-bold" style="border-radius: 10px;">
+                        HUMAN RESOURCES CORE
+                    </span>
+                    <h2 class="section-title mb-2">Aday Profilini Tanımla</h2>
+                    <p class="text-muted fw-medium">Sisteme yeni bir yetenek kazandırın.</p>
+                </div>
+
+                <form method="post">
+                    @Html.AntiForgeryToken()
+
+                    <div class="row g-4">
+                        @* --- KİŞİSEL BİLGİLER --- *@
+                        <div class="col-md-6">
+                            <label class="apple-label">Adı</label>
+                            <input type="text" asp-for="FirstName" class="form-control apple-input" placeholder="Yazel" required>
+                        </div>
+                        <div class="col-md-6">
+                            <label class="apple-label">Soyadı</label>
+                            <input type="text" asp-for="LastName" class="form-control apple-input" placeholder="Akaslan" required>
+                        </div>
+
+                        @* --- İLETİŞİM --- *@
+                        <div class="col-md-6">
+                            <label class="apple-label">Kurumsal E-posta</label>
+                            <input type="email" asp-for="Email" class="form-control apple-input" placeholder="yazel@yildiz.com" required>
+                        </div>
+                        <div class="col-md-6">
+                            <label class="apple-label">Telefon</label>
+                            <input type="tel" asp-for="PhoneNumber" class="form-control apple-input" placeholder="05XX XXX XX XX">
+                        </div>
+
+                        @* --- KARİYER --- *@
+                        <div class="col-md-4">
+                            <label class="apple-label">Pozisyon</label>
+                            <select asp-for="Position" class="form-select apple-input">
+                                <option value="">Seçiniz...</option>
+                                <option value="Full Stack Developer">Full Stack Developer</option>
+                                <option value="HR Specialist">İK Uzmanı</option>
+                                <option value="Project Manager">Proje Yöneticisi</option>
+                            </select>
+                        </div>
+                        <div class="col-md-4">
+                            <label class="apple-label">Tecrübe (Yıl)</label>
+                            <input type="number" asp-for="ExperienceYear" class="form-control apple-input" min="0" placeholder="0">
+                        </div>
+                        <div class="col-md-4">
+                            <label class="apple-label">Eğitim</label>
+                            <select asp-for="EducationLevel" class="form-select apple-input">
+                                <option value="Lisans">Lisans</option>
+                                <option value="Yüksek Lisans">Yüksek Lisans</option>
+                                <option value="Doktora">Doktora</option>
+                            </select>
+                        </div>
+
+                        <div class="col-12">
+                            <label class="apple-label">Dijital Portfolyo (LinkedIn/GitHub)</label>
+                            <input type="url" asp-for="PortfolioUrl" class="form-control apple-input" placeholder="https://...">
+                        </div>
+
+                        <div class="col-12">
+                            <label class="apple-label">İK Notları & Ön Yazı</label>
+                            <textarea asp-for="Notes" class="form-control apple-input" rows="4" placeholder="Aday hakkındaki ilk izlenimlerinizi buraya ekleyin..."></textarea>
+                        </div>
+
+                        @* --- BUTONLAR --- *@
+                        <div class="col-12 mt-5">
+                            <button type="submit" class="apple-btn-primary w-100 shadow">
+                                <i class="fas fa-plus-circle"></i> Aday Profilini Kaydet
+                            </button>
+                            <div class="text-center mt-4">
+                                <a href="/Applicant/Index" class="text-muted text-decoration-none small fw-bold" style="letter-spacing: 0.02em;">
+                                    <i class="fas fa-chevron-left me-1"></i> VAZGEÇ VE LİSTEYE DÖN
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>

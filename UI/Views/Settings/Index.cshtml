@@ -1,0 +1,181 @@
+﻿@using Entity.Concrete
+@using Microsoft.AspNetCore.Identity
+@inject UserManager<AppUser> UserManager
+
+@{
+    ViewData["Title"] = "Sistem Ayarları | TalentFlow";
+
+    // Giriş yapan kullanıcıyı Identity üzerinden çekiyoruz
+    var currentUser = await UserManager.GetUserAsync(User);
+    var isAdmin = User.IsInRole("Admin");
+
+    // Güvenli isim gösterimi
+    var displayName = currentUser != null ? $"{currentUser.Name} {currentUser.Surname}" : User.Identity.Name;
+}
+
+@* Apple Profesyonel Tipografi *@
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+    body {
+        font-family: 'Inter', sans-serif;
+        background-color: #f5f5f7;
+        color: #1d1d1f;
+    }
+
+    .settings-header {
+        margin-bottom: 45px;
+        padding-bottom: 20px;
+        border-bottom: 1px solid rgba(0,0,0,0.05);
+    }
+
+    .settings-card {
+        background: #ffffff;
+        border-radius: 28px;
+        border: none;
+        padding: 35px;
+        transition: all 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
+        height: 100%;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        text-decoration: none;
+        color: inherit;
+    }
+
+        .settings-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.06);
+            cursor: pointer;
+        }
+
+    .icon-box-apple {
+        width: 56px;
+        height: 56px;
+        border-radius: 16px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin-bottom: 25px;
+        font-size: 24px;
+        transition: 0.3s;
+    }
+
+    .settings-card:hover .icon-box-apple {
+        transform: scale(1.1) rotate(-5deg);
+    }
+
+    .form-check-input {
+        width: 45px !important;
+        height: 24px !important;
+        cursor: pointer;
+    }
+
+        .form-check-input:checked {
+            background-color: #0071e3;
+            border-color: #0071e3;
+        }
+
+    .apple-label-small {
+        font-size: 11px;
+        font-weight: 800;
+        letter-spacing: 0.12em;
+        color: #86868b;
+        text-transform: uppercase;
+        margin-bottom: 8px;
+        display: block;
+    }
+
+    .admin-info-tag {
+        background: #f5f5f7;
+        padding: 12px 18px;
+        border-radius: 14px;
+        font-size: 13px;
+    }
+</style>
+
+<div class="container py-5 animate__animated animate__fadeIn">
+
+    <div class="settings-header">
+        <span class="apple-label-small">Konfigürasyon Merkezi</span>
+        <h1 class="fw-800" style="letter-spacing: -0.05em; font-size: 38px;">Sistem Ayarları</h1>
+        <p class="text-muted">TalentFlow platform tercihlerini buradan yapılandırın.</p>
+    </div>
+
+    <div class="row g-4">
+        @* --- PROFİL AYARLARI KARTI --- *@
+        <div class="col-md-6 col-lg-4">
+            <a href="/Settings/ProfileDetails" class="settings-card shadow-sm">
+                <div>
+                    <div class="icon-box-apple" style="background: rgba(0, 113, 227, 0.1); color: #0071e3;">
+                        <i class="fas fa-user-shield"></i>
+                    </div>
+                    <h4 class="fw-bold mb-2">Profil Ayarları</h4>
+                    <p class="text-muted small mb-4">Kimlik bilgilerinizi ve erişim parolanızı buradan güncelleyin.</p>
+                </div>
+
+                <div class="admin-info-tag mt-auto">
+                    <div class="d-flex align-items-center">
+                        @* Dinamik Avatar *@
+                        <img src="https://ui-avatars.com/api/?name=@displayName&background=0071e3&color=fff" class="rounded-circle me-3" width="30">
+                        <div>
+                            @* İŞTE BURASI: Adminse YÖNETİCİ, Aday ise ADAY yazacak *@
+                            <span class="d-block text-muted" style="font-size: 10px; font-weight: 700;">AKTİF @(isAdmin ? "YÖNETİCİ" : "ADAY")</span>
+                            <span class="fw-bold">@displayName</span>
+                        </div>
+                    </div>
+                </div>
+            </a>
+        </div>
+
+        @* --- BİLDİRİM TERCİHLERİ --- *@
+        <div class="col-md-6 col-lg-4">
+            <div class="settings-card shadow-sm">
+                <div>
+                    <div class="icon-box-apple" style="background: rgba(34, 197, 94, 0.1); color: #16a34a;">
+                        <i class="fas fa-bell"></i>
+                    </div>
+                    <h4 class="fw-bold mb-2">Bildirimler</h4>
+                    <p class="text-muted small mb-4">E-posta uyarılarını ve anlık sistem bildirimlerini yapılandırın.</p>
+                </div>
+
+                <div class="space-y-3">
+                    <div class="form-check form-switch d-flex justify-content-between align-items-center ps-0 mb-3">
+                        <label class="fw-semibold small">E-posta Bildirimleri</label>
+                        <input class="form-check-input" type="checkbox" checked>
+                    </div>
+                    <div class="form-check form-switch d-flex justify-content-between align-items-center ps-0">
+                        <label class="fw-semibold small">Masaüstü Uyarıları</label>
+                        <input class="form-check-input" type="checkbox">
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        @* --- GÜVENLİK VE ERİŞİM --- *@
+        <div class="col-md-6 col-lg-4">
+            <div class="settings-card shadow-sm border-0">
+                <div>
+                    <div class="icon-box-apple" style="background: rgba(239, 68, 68, 0.1); color: #dc2626;">
+                        <i class="fas fa-fingerprint"></i>
+                    </div>
+                    <h4 class="fw-bold mb-2">Güvenlik & Log</h4>
+                    <p class="text-muted small mb-4">İki faktörlü doğrulama ve sisteme giriş yapanların kayıtlarını inceleyin.</p>
+                </div>
+
+                <div class="d-grid gap-2">
+                    <button class="btn btn-dark rounded-pill py-2 fw-bold shadow-sm">
+                        <i class="fas fa-history me-2"></i> Erişim Loglarını Gör
+                    </button>
+                    <button class="btn btn-outline-secondary rounded-pill py-2 fw-bold border-2 small" style="font-size: 12px;">
+                        2FA Yapılandır
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="mt-5 text-center">
+        <p class="text-muted small">Son güncelleme: @DateTime.Now.ToString("dd MMMM yyyy") | TalentFlow v2.0</p>
+    </div>
+</div>

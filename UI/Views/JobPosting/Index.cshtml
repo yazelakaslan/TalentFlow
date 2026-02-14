@@ -1,0 +1,117 @@
+﻿@model List<Dto.JobPostingDto.ResultJobPostingDto>
+@{
+    ViewData["Title"] = "İş İlanları | Yazel Akaslan";
+}
+
+<div class="d-flex justify-content-between align-items-center mb-4 animate__animated animate__fadeIn">
+    <div>
+        <h3 class="fw-bold m-0 text-dark">Aktif İş İlanları</h3>
+        <p class="text-muted small">Yazel Akaslan | Şirketiniz bünyesinde yayınlanan tüm pozisyonlar.</p>
+    </div>
+    <a asp-controller="JobPosting" asp-action="CreateJobPosting" class="btn btn-primary rounded-pill shadow-sm px-4 py-2 fw-bold">
+        <i class="fas fa-plus-circle me-2"></i>Yeni İlan Yayınla
+    </a>
+</div>
+
+<div class="row g-4">
+    @if (Model != null && Model.Any())
+    {
+        @foreach (var item in Model)
+        {
+            <div class="col-md-6 col-lg-4 mb-4">
+                <div class="card h-100 border-0 shadow-sm p-3 hover-card" style="border-radius: 20px; transition: all 0.3s ease; background: #fff;">
+                    <div class="card-body d-flex flex-column">
+                        <div class="d-flex justify-content-between mb-3 align-items-start">
+                            <span class="badge bg-soft-info text-info px-3 py-2" style="background:#e0f2fe; border-radius: 8px;">
+                                <i class="far fa-clock me-1"></i> Tam Zamanlı
+                            </span>
+                            <h6 class="text-muted small fw-normal">ID: #@item.JobPostingId</h6>
+                        </div>
+
+                        <h5 class="fw-bold mb-2 text-dark">@item.Title</h5>
+                        <p class="text-muted small mb-4 flex-grow-1">
+                            @if (!string.IsNullOrEmpty(item.Description))
+                            {
+                                @(item.Description.Length > 100 ? item.Description.Substring(0, 100) + "..." : item.Description)
+                            }
+                            else
+                            {
+                                <span>Açıklama belirtilmedi.</span>
+                            }
+                        </p>
+
+                        <div class="d-flex align-items-center justify-content-between mt-auto pt-3 border-top mb-3">
+                            <div class="text-primary fw-bold fs-5">
+                                <i class="fas fa-coins me-1 opacity-75"></i> @item.Salary.ToString("C0")
+                            </div>
+
+                            @* Yönetici İşlemleri (Düzenle/Sil) *@
+                            <div class="btn-group shadow-sm rounded-pill overflow-hidden border bg-white">
+                                <a asp-controller="JobPosting"
+                                   asp-action="UpdateJobPosting"
+                                   asp-route-id="@item.JobPostingId"
+                                   class="btn btn-white btn-sm px-3 border-0 shadow-sm"
+                                   title="Düzenle">
+                                    <i class="fas fa-edit text-warning"></i>
+                                </a>
+
+                                <a asp-controller="JobPosting"
+                                   asp-action="DeleteJobPosting"
+                                   asp-route-id="@item.JobPostingId"
+                                   class="btn btn-white btn-sm px-3 border-0"
+                                   title="Sil"
+                                   onclick="return confirm('Bu ilanı silmek istediğinize emin misiniz?')">
+                                    <i class="fas fa-trash-alt text-danger"></i>
+                                </a>
+                            </div>
+                        </div>
+
+                        @* --- ADAY BAŞVURU BUTONU ENTEGRE EDİLDİ --- *@
+                        <div class="d-grid">
+                            <a href="/JobPosting/Apply/@item.JobPostingId" class="btn btn-outline-primary rounded-pill fw-bold py-2 btn-apply">
+                                <i class="fas fa-paper-plane me-2"></i>Hemen Başvur
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        }
+    }
+    else
+    {
+        <div class="col-12 text-center py-5">
+            <div class="alert alert-light border-0 py-5 shadow-sm w-100 rounded-4 text-center">
+                <div class="mb-3">
+                    <i class="fas fa-briefcase fa-4x text-muted opacity-25"></i>
+                </div>
+                <h5 class="text-muted fw-bold">Henüz yayınlanmış bir iş ilanı bulunmuyor.</h5>
+                <p class="text-muted small">İlk ilanı oluşturarak süreci başlatın.</p>
+                <a asp-controller="JobPosting" asp-action="CreateJobPosting" class="btn btn-outline-primary btn-sm rounded-pill px-4 mt-2">İlan Oluştur</a>
+            </div>
+        </div>
+    }
+</div>
+
+<style>
+    .hover-card:hover {
+        transform: translateY(-8px);
+        box-shadow: 0 1.5rem 3rem rgba(0,0,0,0.08) !important;
+    }
+
+    .btn-white:hover {
+        background-color: #f8f9fa !important;
+        transform: scale(1.1);
+    }
+
+    .btn-apply {
+        border-width: 2px;
+        transition: all 0.3s ease;
+    }
+
+        .btn-apply:hover {
+            background-color: #0071e3;
+            color: white;
+            transform: scale(1.02);
+            box-shadow: 0 5px 15px rgba(0, 113, 227, 0.2);
+        }
+</style>

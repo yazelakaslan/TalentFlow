@@ -1,0 +1,72 @@
+﻿@{
+    ViewData["Title"] = "Destek Merkezi | TalentFlow";
+    // Eğer Layout'ta Sidebar gizleme yaptıysak ekstra bir şey gerekmez,
+    // ama tam garanti olsun dersen burayı olduğu gibi kullanabilirsin.
+}
+
+@* Yan menü gizlendiği için içeriği dikeyde ve yatayda tam ortalıyoruz *@
+<div class="container-fluid min-vh-100 d-flex align-items-center justify-content-center" style="background: #f1f5f9;">
+
+    <div class="card border-0 shadow-lg p-5 text-center animate__animated animate__zoomIn"
+         style="border-radius: 40px; max-width: 550px; background: white;">
+
+        @* İkon Grubu *@
+        <div class="mb-4 d-inline-block p-4 rounded-circle" style="background: rgba(56, 189, 248, 0.1);">
+            <i class="fas fa-headset fa-3x text-primary"></i>
+        </div>
+
+        <h2 class="fw-800 text-dark mb-3" style="letter-spacing: -0.05em; font-size: 2rem;">TalentFlow Destek</h2>
+        <p class="text-muted mb-5 px-3">
+            Sistem erişimi veya teknik konularda yardıma mı ihtiyacınız var?
+            Ekibimiz size yardımcı olmak için burada.
+        </p>
+
+        @* İletişim Kanalları *@
+        <div class="row g-3 px-4">
+            <div class="col-12">
+                <div class="p-3 rounded-4 d-flex align-items-center justify-content-start border" style="background: #f8fafc;">
+                    <div class="bg-white shadow-sm rounded-3 p-2 me-3" style="width: 45px;">
+                        <i class="fas fa-envelope text-primary"></i>
+                    </div>
+                    <div class="text-start">
+                        <small class="text-muted d-block fw-bold" style="font-size: 0.6rem; letter-spacing: 0.05em;">E-POSTA</small>
+                        <span class="fw-bold text-dark">destek@talentflow.com</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-12">
+                <div class="p-3 rounded-4 d-flex align-items-center justify-content-start border" style="background: #f8fafc;">
+                    <div class="bg-white shadow-sm rounded-3 p-2 me-3" style="width: 45px;">
+                        <i class="fas fa-phone-alt text-success"></i>
+                    </div>
+                    <div class="text-start">
+                        <small class="text-muted d-block fw-bold" style="font-size: 0.6rem; letter-spacing: 0.05em;">ÇAĞRI MERKEZİ</small>
+                        <span class="fw-bold text-dark">0850 123 45 67</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        @* Güvenlik Notu *@
+        <div class="mt-5 pt-4 border-top">
+            <p class="small text-muted mb-4">
+                <i class="fas fa-shield-alt me-1"></i> Verileriniz SSL 256-bit ile korunmaktadır.
+            </p>
+            <a href="/Auth/Login" class="btn btn-dark rounded-pill px-5 py-3 fw-bold w-100 shadow-sm" style="background: #0f172a;">
+                Giriş Ekranına Dön
+            </a>
+        </div>
+    </div>
+</div>
+
+<style>
+    .fw-800 {
+        font-weight: 800;
+    }
+
+    /* Sayfada Sidebar olmadığı için ana içeriği tam ortada tutar */
+    body {
+        background-color: #f1f5f9 !important;
+    }
+</style>

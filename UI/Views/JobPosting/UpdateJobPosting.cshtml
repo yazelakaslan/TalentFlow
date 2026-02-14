@@ -1,0 +1,55 @@
+﻿@model Dto.JobPostingDto.UpdateJobPostingDto
+
+@{
+    ViewData["Title"] = "İlan Güncelle | Yazel Akaslan";
+}
+
+<div class="container mt-5">
+    <div class="row justify-content-center">
+        <div class="col-md-8">
+            <div class="card border-0 shadow-lg" style="border-radius: 20px;">
+                <div class="card-header bg-primary text-white p-4" style="border-radius: 20px 20px 0 0;">
+                    <h4 class="mb-0 fw-bold">İlanı Düzenle - Yazel Akaslan</h4>
+                </div>
+                <div class="card-body p-5">
+                    @* Controller ve Action isimlerinin doğruluğundan emin oluyoruz *@
+                    <form asp-controller="JobPosting" asp-action="UpdateJobPosting" method="post">
+                        @Html.AntiForgeryToken()
+
+                        @* Gizli ID alanı - Güncelleme için en kritik yer *@
+                        <input type="hidden" asp-for="JobPostingId" />
+
+                        <div class="mb-4">
+                            <label class="form-label fw-bold">İlan Başlığı</label>
+                            <input type="text" asp-for="Title" class="form-control border-0 bg-light p-3" style="border-radius: 12px;" required>
+                            <span asp-validation-for="Title" class="text-danger small"></span>
+                        </div>
+
+                        <div class="mb-4">
+                            <label class="form-label fw-bold">Maaş</label>
+                            <input type="number" asp-for="Salary" class="form-control border-0 bg-light p-3" style="border-radius: 12px;" required>
+                            <span asp-validation-for="Salary" class="text-danger small"></span>
+                        </div>
+
+                        <div class="mb-4">
+                            <label class="form-label fw-bold">Açıklama</label>
+                            <textarea asp-for="Description" class="form-control border-0 bg-light p-3" rows="5" style="border-radius: 12px;" required></textarea>
+                            <span asp-validation-for="Description" class="text-danger small"></span>
+                        </div>
+
+                        <div class="d-flex gap-2">
+                            @* Tip submit olduğu için formu tetikler *@
+                            <button type="submit" class="btn btn-primary w-100 py-3 rounded-pill fw-bold shadow-sm">
+                                <i class="fas fa-save me-2"></i>Güncellemeyi Kaydet
+                            </button>
+
+                            <a asp-controller="JobPosting" asp-action="Index" class="btn btn-light w-50 py-3 rounded-pill fw-bold text-muted border">
+                                Vazgeç
+                            </a>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

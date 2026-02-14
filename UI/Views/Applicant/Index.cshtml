@@ -1,0 +1,366 @@
+﻿@model List<Dto.ApplicantDto.ApplicantListDto>
+
+@{
+    ViewData["Title"] = "Aday Yönetimi | TalentFlow";
+}
+
+@* Apple Tarzı Tipografi ve Tasarım Kütüphaneleri *@
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css" />
+
+<style>
+    body {
+        font-family: 'Inter', sans-serif;
+        background-color: #f5f5f7;
+    }
+
+    .table thead th {
+        font-size: 0.7rem;
+        letter-spacing: 0.08em;
+        border: none !important;
+    }
+
+    .table tbody tr {
+        transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+        border-left: 4px solid transparent;
+        position: relative;
+    }
+
+        .table tbody tr:hover {
+            background-color: #fbfbfd !important;
+            transform: scale(1.002);
+            border-left: 4px solid #0071e3;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.03);
+        }
+
+    .avatar-circle {
+        font-size: 0.85rem;
+        background: #1d1d1f;
+        transition: all 0.3s;
+    }
+
+    .status-dot {
+        width: 8px;
+        height: 8px;
+        border-radius: 50%;
+        display: inline-block;
+        margin-right: 8px;
+    }
+
+    .badge-apple {
+        font-size: 11px;
+        font-weight: 700;
+        padding: 6px 12px;
+        border-radius: 10px;
+        display: inline-flex;
+        align-items: center;
+    }
+
+    .btn-action-apple {
+        width: 34px;
+        height: 34px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        border-radius: 10px;
+        transition: 0.2s;
+        text-decoration: none !important;
+        cursor: pointer !important;
+        position: relative;
+        z-index: 10;
+    }
+
+        .btn-action-apple:hover {
+            transform: translateY(-2px);
+            background: #fff !important;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+        }
+
+    .apple-input {
+        border-radius: 12px;
+        border: 1px solid #d2d2d7;
+        font-size: 14px;
+        padding: 10px 15px;
+        transition: 0.3s;
+    }
+
+        .apple-input:focus {
+            border-color: #0071e3;
+            box-shadow: 0 0 0 4px rgba(0, 113, 227, 0.1);
+            outline: none;
+        }
+
+    .chart-card {
+        background: #ffffff;
+        border-radius: 20px;
+        border: none;
+        box-shadow: 0 10px 25px rgba(0,0,0,0.02);
+    }
+</style>
+
+<div class="d-flex justify-content-between align-items-center mb-4 mt-2">
+    <div>
+        <h3 class="fw-bold mb-0" style="letter-spacing: -0.03em; color: #1d1d1f;">Aday Yönetimi</h3>
+        <p class="text-muted small mb-0">Yazel Akaslan | Kurumsal Yetenek Havuzu</p>
+    </div>
+    <a href="@Url.Action("CreateApplicant", "Applicant")" class="btn btn-primary shadow-sm px-4 rounded-pill fw-bold" style="background: #0071e3; border: none;">
+        <i class="fas fa-plus-circle me-2"></i>Yeni Aday Ekle
+    </a>
+</div>
+
+@* --- ANALİTİK DASHBOARD PANELİ --- *@
+<div class="row mb-4 animate__animated animate__fadeInUp">
+    <div class="col-md-4">
+        <div class="card chart-card p-4 h-100">
+            <h6 class="text-muted small fw-bold text-uppercase mb-3" style="letter-spacing: 0.1em;">Toplam Başvuru</h6>
+            <div class="d-flex align-items-center justify-content-between">
+                <div>
+                    <h2 class="fw-bold mb-0">@(Model?.Count ?? 0)</h2>
+                    <p class="text-success small mb-0 mt-2"><i class="fas fa-arrow-up me-1"></i> %12 artış</p>
+                </div>
+                <div class="p-3 rounded-circle" style="background: rgba(0, 113, 227, 0.1); color: #0071e3;">
+                    <i class="fas fa-users fa-2x"></i>
+                </div>
+            </div>
+            <hr class="my-3 opacity-25">
+            <p class="text-muted small mb-0">Aktif değerlendirme süreci devam eden adaylar.</p>
+        </div>
+    </div>
+    <div class="col-md-8">
+        <div class="card chart-card p-4">
+            <h6 class="text-muted small fw-bold text-uppercase mb-3" style="letter-spacing: 0.1em;">Pozisyon Dağılım Analizi</h6>
+            <div style="height: 160px;">
+                <canvas id="talentChart"></canvas>
+            </div>
+        </div>
+    </div>
+</div>
+
+@* --- PROFESYONEL FİLTRELEME PANELİ --- *@
+<div class="row g-3 mb-4 animate__animated animate__fadeIn">
+    <div class="col-md-4">
+        <div class="position-relative">
+            <i class="fas fa-search position-absolute top-50 start-0 translate-middle-y ms-3 text-muted"></i>
+            <input type="text" id="nameSearch" class="form-control apple-input ps-5" placeholder="Aday ismi ile ara...">
+        </div>
+    </div>
+    <div class="col-md-3">
+        <select id="positionFilter" class="form-select apple-input">
+            <option value="">Tüm Pozisyonlar</option>
+            <option value="Frontend">Frontend Developer</option>
+            <option value="Backend">Backend Developer</option>
+            <option value="UI/UX">UI/UX Designer</option>
+            <option value="Manager">Project Manager</option>
+        </select>
+    </div>
+    <div class="col-md-3">
+        <select id="statusFilter" class="form-select apple-input">
+            <option value="">Tüm Durumlar</option>
+            <option value="Yeni Başvuru">Yeni Başvuru</option>
+            <option value="Mülakat Bekliyor">Mülakat Bekliyor</option>
+            <option value="İşe Alındı">İşe Alındı</option>
+            <option value="Reddedildi">Reddedildi</option>
+        </select>
+    </div>
+    <div class="col-md-2">
+        <button onclick="resetFilters()" class="btn btn-light w-100 rounded-pill fw-bold border">
+            <i class="fas fa-sync-alt me-2"></i>Sıfırla
+        </button>
+    </div>
+</div>
+
+<div class="card border-0 shadow-sm overflow-hidden" style="border-radius: 20px;">
+    <div class="table-responsive">
+        <table class="table table-hover align-middle mb-0" id="applicantTable">
+            <thead class="bg-light">
+                <tr>
+                    <th class="ps-4 py-3 text-muted">ADAY PROFİLİ</th>
+                    <th class="py-3 text-muted">POZİSYON & TECRÜBE</th>
+                    <th class="py-3 text-muted">İLETİŞİM</th>
+                    <th class="py-3 text-muted text-center">DURUM</th>
+                    <th class="pe-4 py-3 text-muted text-end">İŞLEMLER</th>
+                </tr>
+            </thead>
+            <tbody>
+                @if (Model != null && Model.Any())
+                {
+                    @foreach (var item in Model)
+                    {
+                        <tr>
+                            <td class="ps-4 py-3">
+                                <div class="d-flex align-items-center">
+                                    <div class="avatar-circle me-3 d-flex align-items-center justify-content-center fw-bold text-white shadow-sm"
+                                         style="width: 42px; height: 42px; border-radius: 12px;">
+                                        @(!string.IsNullOrEmpty(item.FirstName) ? item.FirstName[0].ToString() : "?")@(!string.IsNullOrEmpty(item.LastName) ? item.LastName[0].ToString() : "?")
+                                    </div>
+                                    <div>
+                                        <div class="fw-bold text-dark applicant-name" style="font-size: 14px;">@item.FirstName @item.LastName</div>
+                                        <div class="text-muted" style="font-size: 11px;">#@item.ApplicantId.ToString("D4")</div>
+                                    </div>
+                                </div>
+                            </td>
+                            <td class="py-3">
+                                <div class="fw-bold text-dark small applicant-position">@item.Position</div>
+                                <div class="text-muted" style="font-size: 12px;">@item.ExperienceYear Yıl Deneyim</div>
+                            </td>
+                            <td class="py-3">
+                                <div class="small text-dark mb-1"><i class="fas fa-envelope me-2 opacity-50"></i>@item.Email</div>
+                                <div class="small text-muted"><i class="fas fa-phone me-2 opacity-50"></i>@item.PhoneNumber</div>
+                            </td>
+                            <td class="py-3 text-center">
+                                @{
+                                    var dotColor = "#94a3b8";
+                                    var bgColor = "#f1f5f9";
+                                    var textColor = "#475569";
+                                    var currentStatus = item.Status ?? "Yeni Başvuru";
+
+                                    if (currentStatus == "İşe Alındı") { dotColor = "#22c55e"; bgColor = "#dcfce7"; textColor = "#15803d"; }
+                                    else if (currentStatus == "Reddedildi") { dotColor = "#ef4444"; bgColor = "#fee2e2"; textColor = "#b91c1c"; }
+                                    else if (currentStatus == "Mülakat Bekliyor") { dotColor = "#3b82f6"; bgColor = "#e0f2fe"; textColor = "#0369a1"; }
+                                }
+                                <span class="badge-apple applicant-status" style="background-color: @bgColor; color: @textColor;">
+                                    <span class="status-dot" style="background-color: @dotColor;"></span>
+                                    @currentStatus
+                                </span>
+                            </td>
+                            <td class="pe-4 py-3 text-end">
+                                <div class="d-flex justify-content-end gap-1">
+                                    <a href="@Url.Action("ApplicantDetails", "Applicant", new { id = item.ApplicantId })" class="btn-action-apple border text-info" title="Detay">
+                                        <i class="fas fa-eye"></i>
+                                    </a>
+                                    <a href="@Url.Action("UpdateApplicant", "Applicant", new { id = item.ApplicantId })" class="btn-action-apple border text-warning" title="Düzenle">
+                                        <i class="fas fa-pen"></i>
+                                    </a>
+                                    <a href="@Url.Action("DeleteApplicant", "Applicant", new { id = item.ApplicantId })" class="btn-action-apple border text-danger" title="Sil" onclick="return confirm('Bu adayı silmek istediğinize emin misiniz?')">
+                                        <i class="fas fa-trash"></i>
+                                    </a>
+                                </div>
+                            </td>
+                        </tr>
+                    }
+                }
+            </tbody>
+        </table>
+    </div>
+</div>
+
+@section Scripts {
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+
+    <script>
+        $(document).ready(function () {
+            // --- 1. LOCALSTORAGE DETAYLI BİLGİ SİSTEMİ (MÜHÜRLÜ) ---
+            const savedData = localStorage.getItem('swal_details');
+
+            if (savedData) {
+                const details = JSON.parse(savedData);
+
+                if (details.status === 'interview_ok') {
+                    Swal.fire({
+                        title: '<span style="color: #1d1d1f; font-weight:800">Mülakat Ajandaya İşlendi</span>',
+                        html: `
+                            <div class="text-start p-3" style="background: #f5f5f7; border-radius: 20px; border: 1px solid #d2d2d7;">
+                                <div class="mb-2">
+                                    <small class="text-muted text-uppercase fw-bold" style="font-size: 10px;">Aday</small>
+                                    <div class="fw-bold" style="color: #0071e3;">${details.applicantName}</div>
+                                </div>
+                                <div class="mb-2">
+                                    <small class="text-muted text-uppercase fw-bold" style="font-size: 10px;">Görüşme Zamanı</small>
+                                    <div class="fw-bold">${details.interviewDate}</div>
+                                </div>
+                                <div>
+                                    <small class="text-muted text-uppercase fw-bold" style="font-size: 10px;">Format</small>
+                                    <div class="badge bg-dark rounded-pill fw-normal">${details.interviewType}</div>
+                                </div>
+                            </div>
+                            <p class="mt-3 small text-muted">Adaya bilgilendirme e-postası otomatik olarak gönderilmiştir.</p>
+                        `,
+                        icon: 'success',
+                        confirmButtonText: 'Anladım',
+                        confirmButtonColor: '#1d1d1f',
+                        customClass: { popup: 'rounded-4 shadow-lg' }
+                    });
+                    localStorage.removeItem('swal_details');
+                }
+
+                if (details.status === 'hire_ok') {
+                    // İşe alım konfeti şovu
+                    var end = Date.now() + (3 * 1000);
+                    var colors = ['#0071e3', '#1d1d1f'];
+                    (function frame() {
+                        confetti({ particleCount: 3, angle: 60, spread: 55, origin: { x: 0 }, colors: colors });
+                        confetti({ particleCount: 3, angle: 120, spread: 55, origin: { x: 1 }, colors: colors });
+                        if (Date.now() < end) { requestAnimationFrame(frame); }
+                    }());
+
+                    Swal.fire({
+                        title: 'Hoş Geldin! 🎉',
+                        text: `${details.applicantName} başarıyla ekibinize katıldı.`,
+                        icon: 'success',
+                        confirmButtonColor: '#1d1d1f'
+                    });
+                    localStorage.removeItem('swal_details');
+                }
+            }
+
+            // --- 2. GRAFİK ENTEGRASYONU ---
+            const ctx = document.getElementById('talentChart').getContext('2d');
+            const frontendCount = @(Model?.Count(x => x.Position != null && x.Position.Contains("Frontend")) ?? 0);
+            const backendCount = @(Model?.Count(x => x.Position != null && x.Position.Contains("Backend")) ?? 0);
+            const otherCount = @(Model?.Count ?? 0) - (frontendCount + backendCount);
+
+            new Chart(ctx, {
+                type: 'bar',
+                data: {
+                    labels: ['Frontend', 'Backend', 'Diğer'],
+                    datasets: [{
+                        label: 'Aday Sayısı',
+                        data: [frontendCount, backendCount, otherCount],
+                        backgroundColor: ['#0071e3', '#1d1d1f', '#86868b'],
+                        borderRadius: 8,
+                        barThickness: 30
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: { legend: { display: false } },
+                    scales: {
+                        y: { beginAtZero: true, grid: { display: false } },
+                        x: { grid: { display: false } }
+                    }
+                }
+            });
+
+            // --- 3. CANLI FİLTRELEME ---
+            $("#nameSearch, #positionFilter, #statusFilter").on("keyup change", function () {
+                var nameValue = $("#nameSearch").val().toLowerCase();
+                var posValue = $("#positionFilter").val().toLowerCase();
+                var statusValue = $("#statusFilter").val().toLowerCase();
+
+                $("#applicantTable tbody tr").each(function () {
+                    var row = $(this);
+                    var name = row.find(".applicant-name").text().toLowerCase();
+                    var position = row.find(".applicant-position").text().toLowerCase();
+                    var statusText = row.find(".applicant-status").text().toLowerCase();
+
+                    if (name.indexOf(nameValue) > -1 &&
+                       (posValue === "" || position.indexOf(posValue) > -1) &&
+                       (statusValue === "" || statusText.indexOf(statusValue) > -1)) {
+                        row.fadeIn(200);
+                    } else {
+                        row.hide();
+                    }
+                });
+            });
+        });
+
+        function resetFilters() {
+            $("#nameSearch, #positionFilter, #statusFilter").val("");
+            $("#applicantTable tbody tr").fadeIn(200);
+        }
+    </script>
+}
